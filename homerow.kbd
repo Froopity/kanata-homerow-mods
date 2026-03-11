@@ -1,0 +1,43 @@
+(defcfg
+  process-unmapped-keys yes
+)
+
+(defsrc
+  caps
+  a s d f h j k l
+  x c v
+  lctl lalt ralt rctl
+)
+
+(defalias
+  cap (tap-hold-release 200 200 esc (layer-while-held nav))
+
+  ;; Left hand homerow mods (Achordion-style same-hand prevention)
+  ;; w excluded from f's same-hand list to allow ctrl+w
+  s   (tap-hold-release-keys 200 200 s lmet (q w e r t a d f g z x c v b))
+  d   (tap-hold-release-keys 200 200 d lalt (q w e r t a s f g z x c v b))
+  f   (tap-hold-release-keys 200 200 f lctl (q e r t a s d g z x c v b))
+
+  ;; Right hand homerow mods (Achordion-style same-hand prevention)
+  j   (tap-hold-release-keys 200 200 j rctl (y u i o p h k l ; n m))
+  k   (tap-hold-release-keys 200 200 k ralt (y u i o p h j l ; n m))
+  l   (tap-hold-release-keys 200 200 l lmet (y u i o p h j k ; n m))
+
+  cut (multi lctl x)
+  cpy (multi lctl c)
+  pst (multi lctl v)
+)
+
+(deflayer base
+  @cap
+  a @s @d @f h @j @k @l
+  x c v
+  XX XX bspc XX
+)
+
+(deflayer nav
+  _
+  lsft lmet lalt lctl left down up right
+  @cut @cpy @pst
+  _ _ del _
+)
