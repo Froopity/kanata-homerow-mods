@@ -6,7 +6,7 @@
   caps
   a s d f h j k l
   x c v
-  lctl lalt ralt rctl
+  lctl lalt
 )
 
 (defalias
@@ -32,12 +32,12 @@
   @cap
   a @s @d @f h @j @k @l
   x c v
-  XX XX bspc XX
+  XX XX
 )
 
 (deflayer nav
   _
   lsft lmet lalt lctl left down up right
   @cut @cpy @pst
-  _ _ del _
+  _ _
 )

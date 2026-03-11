@@ -12,4 +12,4 @@ Windows kanata keymap to make standard keyboard behave the same as my silakka54.
   - cut/copy/paste on x/c/v for easy one-hand clipboard management
     - TODO: Easy integration with windows clipboard manager
 - Unbound ctrl + alt to force homerow usage
-- Backspace/delete on rAlt (we'll see if this one gets used)
+  - With break-glass rAlt + rCtrl still bound in case of misconfiguration
