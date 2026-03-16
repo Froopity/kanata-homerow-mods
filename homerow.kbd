@@ -7,6 +7,7 @@
   a s d f h j k l
   x c v
   lctl lalt
+  slck
 )
 
 (defalias
@@ -33,6 +34,15 @@
   a @s @d @f h @j @k @l
   x c v
   XX XX
+  (layer-switch passthru)
+)
+
+(deflayer passthru
+  caps
+  a s d f h j k l
+  x c v
+  lctl lalt
+  (layer-switch base)
 )
 
 (deflayer nav
@@ -40,4 +50,5 @@
   lsft lmet lalt lctl left down up right
   @cut @cpy @pst
   _ _
+  _
 )
