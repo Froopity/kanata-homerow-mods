@@ -17,8 +17,7 @@
 
 (defalias
   lalt (tap-hold-press 200 200 ret (layer-while-held nav))
-  ralt (tap-hold-press 200 200 bspc (layer-while-held sym))
-  rsym (tap-hold-press 200 200 del (layer-while-held sym))
+  ralt (one-shot 3000 (layer-while-held sym))
 
   cut  (multi lctl x)
   cpy  (multi lctl c)
@@ -64,7 +63,7 @@
   @oss @osm @osa @osc XX left down up right XX
   XX XX XX
   XX @cut @cpy @pst XX
-  XX XX @rsym
+  XX XX @ralt
   XX
   XX
 )
